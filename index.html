@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WeatherApp</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #60A5FA, #2563EB);
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-md">
+            <a class="navbar-brand text-white" href="#"><i class="fa-solid fa-cloud-sun"></i>WeatherApp</a>
+        </div>
+    </nav>
+    <div class="container">
+        <h2 class="text-white text-center">Weather at Your</h2>
+        <p class="text-center text-white">Get accurate weather forecasts, real-time updates, and detailed climate
+            information for any location worldwide.</p>
+        <div class="w-50 d-block mx-auto mt-3">
+            <div class="input-group">
+                <input type="text" class="form-control" aria-label="Text input with segmented dropdown button"
+                    placeholder="Search city..." id="searchInput">
+                <button type="button" onclick="getLocation()" class="btn btn-primary">Search</button>
+            </div>
+        </div>
+        <p class="text-center text-white mt-2" style="cursor: pointer;"><i class="fa-solid fa-location-crosshairs"></i>
+            Use Current Location</p>
+    </div>
+    <div class="container my-5">
+        <div class="row rounded-3 px-3 py-4" style="background: #d1d0d04f;">
+            <div class="col-4 text-white">
+                <h5><i class="fa-solid fa-location-dot"></i> 
+                    <span id="city">Bogor</span></h5>
+                <div class="d-flex align-items-center ms-3">
+                    <span id="icon"><i class="fa-solid fa-sun mt-3 me-2"
+                            style="font-size: 50px; color: #FFD43B;"></i></span>
+                    <span id="temp" style="font-size: 50px">28°</span>
+                </div>
+                <p class="mb-2" style="margin-left: 17%;" id="condition">Sunny</p>
+                <small class="ms-3" id="desc">Feels like 31° • Humidity: 65%</small>
+            </div>
+            <div class="col-8">
+                <div class="row">
+                    <div class="col-6">
+                        <div class="d-flex flex-column align-items-center text-center py-3 rounded-3 text-white"
+                            style="background: #fcf9f939;">
+                            <h3 class="fa-solid fa-wind"></h3>
+                            <span id="wind">12 km/h</span>
+                            <small>Wind Speed</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex flex-column align-items-center text-center py-3 rounded-3 text-white"
+                            style="background: #fcf9f939;">
+                            <h3 class="fa-solid fa-droplet"></h3>
+                            <span id="humidity">15%</span>
+                            <small>Humidity</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-6">
+                        <div class="d-flex flex-column align-items-center text-center py-3 rounded-3 text-white"
+                            style="background: #fcf9f939;">
+                            <h3 class="fa-solid fa-eye"></h3>
+                            <span id="visibility">10 km</span>
+                            <small>Visibility</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex flex-column align-items-center text-center py-3 rounded-3 text-white"
+                            style="background: #fcf9f939;">
+                            <h3 class="fa-solid fa-compact-disc"></h3>
+                            <span id="preasure">12 km/h</span>
+                            <small>Preasure</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center" style="background-color: rgba(0, 0, 0, 0.05);">
+        <div class="container pt-4">
+            <a style="font-size: 20px;" class="navbar-brand text-white text-center" href="#"><i
+                    class="fa-solid fa-cloud-sun"></i>WeatherApp</a>
+            <p class="text-center text-white my-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae,
+                placeat!</p>
+            <section class="mb-2">
+                <a data-mdb-ripple-init class="text-white btn btn-link btn-floating btn-lg m-1" href="#!"
+                    role="button"><i class="fab fa-facebook-f"></i></a>
+                <a data-mdb-ripple-init class="text-white btn btn-link btn-floating btn-lg m-1" href="#!"
+                    role="button"><i class="fab fa-twitter"></i></a>
+                <a data-mdb-ripple-init class="text-white btn btn-link btn-floating btn-lg m-1" href="#!"
+                    role="button"><i class="fab fa-google"></i></a>
+                <a data-mdb-ripple-init class="text-white btn btn-link btn-floating btn-lg m-1" href="#!"
+                    role="button"><i class="fab fa-instagram"></i></a>
+                <a data-mdb-ripple-init class="text-white btn btn-link btn-floating btn-lg m-1" href="#!"
+                    role="button"><i class="fab fa-linkedin"></i></a>
+                <a data-mdb-ripple-init class="text-white btn btn-link btn-floating btn-lg m-1" href="#!"
+                    role="button"><i class="fab fa-github"></i></a>
+            </section>
+        </div>
+        <div class="text-center p-3 text-white">
+            © 2025 Copyright:
+            <a class="text-white" href="">weatherapp.com</a>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+    <script>
+        let paramsLocation = {
+            q: "Bogor",
+            limit: 1,
+            appId: "74c6ff61c50c1bbf95127512877d1949"
+        };
+        let paramsWeather = {
+            lat: "-6.5962986",
+            lon: "106.7972421",
+            appId: "74c6ff61c50c1bbf95127512877d1949",
+        }
+        async function getWeather(paramsWeather) {
+            let params = paramsWeather;
+            
+            $.ajax({
+
+                url: `https://api.openweathermap.org/data/2.5/weather?lat=${params.lat}&lon=${params.lon}&appid=${params.appId}`,
+
+                type: "GET",
+                //bentuk response
+                dataType: "json",
+                success: function (response) {
+                    $("#city").text(response.name);
+                    $("#condition").text(response.weather[0].main);
+                    $("#desc").text("Feels like :" + response.main.feels_like + " • Humidity: " + response.main.humidity + "%");
+                    $("#wind").text(response.wind.speed + " km/h");
+                    $("#humidity").text(response.main.humidity + "%");
+                    $("#visibility").text(response.visibility + " km");
+                    $("#preasure").text(response.main.pressure + " km/h");
+                    let urlIcon = `https://openweathermap.org/img/wn/${response.weather[0].icon}@2x.png`;
+                    $("#icon").html(`<img src="${urlIcon}">`);
+
+                },
+                error: function (err) {
+                    alert("Gagal Mengambil data!")
+                    console.log(err);
+                }
+
+            })
+        }
+        $(document).ready(function () {
+            getWeather(paramsWeather);
+
+
+
+        });
+        function getLocation() {
+            let searchInput = $("#searchInput").val();
+            //console.log(searchInput); 
+            paramsLocation.q = searchInput;
+            $.ajax({
+                url: `http://api.openweathermap.org/geo/1.0/direct?q=${paramsLocation.q}&limit=${paramsLocation.limit}&appid=${paramsLocation.appId}`,
+                method: "GET",
+                dataType: "JSON",
+
+                success: function (response) {
+                    let params = {
+                        lat: response[0].lat,
+                        lon: response[0].lon,
+                        appId: "74c6ff61c50c1bbf95127512877d1949",
+                    }
+                    getWeather(params);
+
+                },
+                error: function (err) {
+                    console.log(err);
+                }
+            })
+        }
+
+    </script>
+</body>
+
+</html>
